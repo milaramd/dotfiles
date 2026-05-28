@@ -281,6 +281,23 @@ for svc in swayosd swww waybar swaync hyprpolkitagent; do
     fi
 done
 
+# ── Dotfiles ──────────────────────────────────────────────────────────────────
+section "Dotfiles"
+
+DOTFILES_REPO="https://github.com/milaramd/dotfiles.git"
+DOTFILES_TMP=$(mktemp -d)
+
+echo "Cloning dotfiles..."
+run_as_user git clone --depth=1 "$DOTFILES_REPO" "$DOTFILES_TMP"
+
+echo "Copying files into $REAL_HOME..."
+# rsync everything except the repo metadata and the install script itself
+rsync -av --exclude='.git' --exclude='install.sh' "$DOTFILES_TMP/" "$REAL_HOME/"
+chown -R "$REAL_USER:$REAL_USER" "$REAL_HOME"
+
+rm -rf "$DOTFILES_TMP"
+echo "Dotfiles deployed."
+
 # ── System services ────────────────────────────────────────────────────────────
 section "System services"
 systemctl enable --now NetworkManager
