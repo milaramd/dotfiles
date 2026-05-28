@@ -1,0 +1,50 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "positionX": "center",
+  "positionY": "top",
+  "layer": "overlay",
+  "layer-shell": true,
+  "layer-shell-cover-screen": true,
+  "cssPriority": "application",
+  "control-center-positionX": "right",
+  "control-center-positionY": "top",
+  "control-center-layer": "top",
+  "control-center-width": 420,
+  "control-center-margin-top": 0,
+  "control-center-margin-right": 0,
+  "notification-window-width": 380,
+  "notification-icon-size": 32,
+  "notification-body-image-height": 120,
+  "notification-body-image-width": 200,
+  "fit-to-screen": true,
+  "timeout": 20,
+  "timeout-low": 10,
+  "timeout-critical": 0,
+  "hide-on-clear": false,
+  "hide-on-action": true,
+  "widgets": [
+    "title",
+    "notifications",
+    "mpris",
+    "dnd",
+    "buttons-grid"
+  ],
+  "widget-config": {
+    "title": {
+      "text": "Notifications",
+      "clear-all-button": true,
+      "button-text": "Clear"
+    },
+    "dnd": {
+      "text": "Do Not Disturb"
+    },
+    "buttons-grid": {
+      "actions": [
+        {
+          "label": "Toggle DND",
+          "command": "swaync-client -d"
+        }
+      ]
+    }
+  }
+}

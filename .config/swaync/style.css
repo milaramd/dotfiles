@@ -1,0 +1,96 @@
+@define-color bg rgba(0, 0, 0, 0.67);
+@define-color fg #ffffff;
+@define-color low #a6d189;
+@define-color normal #f9e2af;
+@define-color high #ef9a9a;
+@define-color critical #ff4d4d;
+@define-color border rgba(255, 255, 255, 0.08);
+
+* {
+  font-family: "JetBrainsMono Nerd Font", "FiraCode Nerd Font", monospace;
+  color: @fg;
+}
+
+.notification,
+.notification-content,
+.notification-default-action,
+.notification-action,
+.control-center,
+.control-center-list,
+.control-center .notification-row,
+.widget-title,
+.widget-dnd,
+.widget-buttons-grid,
+.floating-notifications .notification-row {
+  background: transparent;
+  color: @fg;
+}
+
+.control-center {
+  background: @bg;
+  border: 2px solid @border;
+  border-radius: 14px;
+  padding: 10px;
+}
+
+.widget-title,
+.widget-dnd,
+.widget-buttons-grid {
+  background: transparent;
+  border-radius: 10px;
+  margin: 4px 0;
+}
+
+.widget-title > button,
+.widget-dnd > switch,
+.widget-buttons-grid > flowbox > flowboxchild > button {
+  background: rgba(255, 255, 255, 0.06);
+  color: @fg;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+
+.notification-row {
+  outline: none;
+  margin: 6px 0;
+}
+
+.notification {
+  background: @bg;
+  border-radius: 14px;
+  border: 2px solid @normal;
+  padding: 10px 12px;
+}
+
+.notification-content {
+  background: transparent;
+}
+
+.summary,
+.time,
+.body,
+.app-name,
+.notification-default-action,
+.notification-action,
+label {
+  color: @fg;
+}
+
+.notification.low {
+  border-color: @low;
+}
+
+.notification.normal {
+  border-color: @normal;
+}
+
+.notification.critical {
+  border-color: @critical;
+}
+
+.notification-default-action:hover,
+.notification-action:hover,
+.widget-title > button:hover,
+.widget-buttons-grid > flowbox > flowboxchild > button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
